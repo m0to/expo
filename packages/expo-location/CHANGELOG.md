@@ -8,6 +8,7 @@
 
 ### 🐛 Bug fixes
 
+- [iOS] Allow `startGeofencingAsync` without the `location` `UIBackgroundMode`. Region monitoring is delivered by iOS (including app relaunch) regardless of the background mode, so requiring it forced apps to declare a mode App Review rejects when there is no real-time location feature. Also stop forcing `allowsBackgroundLocationUpdates = YES` in the geofencing task consumer when the mode is absent, which otherwise triggers a `CLClientIsBackgroundable` assertion crash. ([#PR](https://github.com/expo/expo/pull/PR) by [@m0to](https://github.com/m0to))
 - [Android] Fix `timeInterval` and `distanceInterval` being ignored for background location updates. ([#46788](https://github.com/expo/expo/issues/46788) by [@doshisunny](https://github.com/doshisunny))
 - [iOS] Fix incorrect default value for `pausesUpdatesAutomatically` to match docs. ([#47008](https://github.com/expo/expo/pull/47008) by [@Ignigena](https://github.com/Ignigena))
 

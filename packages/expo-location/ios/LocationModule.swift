@@ -263,9 +263,11 @@ public final class LocationModule: Module {
       guard CLLocationManager.isMonitoringAvailable(for: CLCircularRegion.self) else {
         throw Exceptions.GeofencingUnavailable()
       }
-      guard try taskManager.hasBackgroundModeEnabled("location") else {
-        throw Exceptions.LocationUpdatesUnavailable()
-      }
+      // Region monitoring does NOT require the "location" UIBackgroundMode. iOS
+      // relaunches the app to deliver region enter/exit events regardless of that
+      // mode (unlike continuous background location updates via
+      // startLocationUpdatesAsync). Requiring it here forces apps to declare a
+      // background mode Apple rejects when there is no real-time location feature.
 
       try taskManager.registerTask(withName: taskName, consumer: EXGeofencingTaskConsumer.self, options: options)
     }

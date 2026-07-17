@@ -71,7 +71,13 @@
     self->_regionStates = regionStates;
 
     locationManager.delegate = self;
-    locationManager.allowsBackgroundLocationUpdates = YES;
+    // Region monitoring delivers enter/exit events (and relaunches the app) without
+    // continuous background location updates. Only enable allowsBackgroundLocationUpdates
+    // when the app actually declares the "location" UIBackgroundMode — setting it to YES
+    // without that mode trips a CLClientIsBackgroundable assertion and crashes the app.
+    NSArray *backgroundModes = [NSBundle.mainBundle.infoDictionary objectForKey:@"UIBackgroundModes"];
+    BOOL locationBackgroundModeEnabled = [backgroundModes isKindOfClass:[NSArray class]] && [backgroundModes containsObject:@"location"];
+    locationManager.allowsBackgroundLocationUpdates = locationBackgroundModeEnabled;
     locationManager.pausesLocationUpdatesAutomatically = NO;
 
     for (NSDictionary *regionDict in regions) {
